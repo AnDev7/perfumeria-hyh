@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+/* =========================================================
+   COLORES Y TIPOGRAFÍAS DE LA MARCA — cámbialos aquí
+   ========================================================= */
+@theme {
+  /* Tienda (tema oscuro) */
+  --color-night: #09090b;     /* fondo principal */
+  --color-coal: #111114;      /* fondo de secciones */
+  --color-smoke: #18181c;     /* tarjetas */
+  --color-pearl: #f3eee7;     /* texto claro */
+  --color-wine: #8e1b2e;      /* rojo del logo */
+  --color-wine-light: #b8324a;
+  --color-champagne: #d9bc8c; /* dorado de acento */
+
+  /* Panel admin (tema claro) */
+  --color-ink: #141414;
+  --color-cream: #f7f3ee;
+  --color-sand: #ece4d9;
+  --color-gold: #a8844d;
+  --color-gold-light: #c9a86a;
+
+  --color-wsp: #1fa855;
+
+  --font-serif: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream font-sans text-ink antialiased;
+}
+
+::selection {
+  @apply bg-wine text-pearl;
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* ---------- Botones ---------- */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.18em] uppercase transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-cream hover:bg-gold;
+}
+@utility btn-outline {
+  @apply btn border border-ink text-ink hover:bg-ink hover:text-cream;
+}
+@utility btn-wsp {
+  @apply btn bg-wsp text-white hover:brightness-110;
+}
+/* Botones redondeados de la tienda */
+@utility btn-pill {
+  @apply btn rounded-full px-6 py-3.5 active:scale-[0.98];
+}
+@utility btn-light {
+  @apply btn-pill bg-pearl text-night hover:bg-champagne;
+}
+@utility btn-ghost {
+  @apply btn-pill border border-pearl/20 text-pearl hover:border-champagne hover:text-champagne;
+}
+
+/* ---------- Formularios ---------- */
+@utility input {
+  @apply w-full border border-ink/20 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-gold focus:ring-1 focus:ring-gold;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium tracking-wider text-ink/70 uppercase;
+}
+@utility field {
+  @apply w-full rounded-full border border-pearl/10 bg-smoke px-5 py-3 text-sm text-pearl outline-none transition placeholder:text-pearl/35 focus:border-champagne/60;
+}
+
+/* ---------- Detalles ---------- */
+@utility eyebrow {
+  @apply text-[11px] font-semibold tracking-[0.3em] text-champagne uppercase;
+}
+@utility text-gradient {
+  @apply bg-linear-to-r from-champagne via-pearl to-champagne bg-clip-text text-transparent;
+}
+/* Grano sutil sobre fondos oscuros */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
