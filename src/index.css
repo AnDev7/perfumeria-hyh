@@ -78,7 +78,7 @@ body {
 
 /* ---------- Formularios ---------- */
 @utility input {
-  @apply w-full border border-ink/20 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-gold focus:ring-1 focus:ring-gold;
+  @apply w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/30;
 }
 @utility label {
   @apply mb-1 block text-xs font-medium tracking-wider text-ink/70 uppercase;

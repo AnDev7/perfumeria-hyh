@@ -57,6 +57,24 @@ export function SearchIcon({ className = 'h-5 w-5' }) {
   )
 }
 
+function Line({ className, children }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
+
+export const PlusIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M12 5v14M5 12h14" /></Line>
+export const PencilIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></Line>
+export const TrashIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" /></Line>
+export const LogoutIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></Line>
+export const ExternalIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></Line>
+export const EyeIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></Line>
+export const StarIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z" /></Line>
+export const BoxIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M21 8 12 3 3 8v8l9 5 9-5ZM3 8l9 5 9-5M12 13v8" /></Line>
+export const EyeOffIcon = ({ className = 'h-4 w-4' }) => <Line className={className}><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2" /></Line>
+
 export function BottleIcon({ className = 'h-16 w-16' }) {
   return (
     <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">

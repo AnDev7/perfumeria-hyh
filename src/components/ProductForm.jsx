@@ -100,11 +100,11 @@ export default function ProductForm({ product, onClose, onSaved }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
-      <form onSubmit={submit} className="flex max-h-[95vh] w-full max-w-2xl flex-col bg-white shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-night/60 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && !busy && onClose()}>
+      <form onSubmit={submit} className="flex max-h-[95vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl">
         <div className="flex items-center justify-between border-b border-ink/10 px-6 py-4">
           <h2 className="font-serif text-xl">{isNew ? 'Agregar perfume' : 'Editar perfume'}</h2>
-          <button type="button" onClick={onClose} disabled={busy} aria-label="Cerrar"><CloseIcon /></button>
+          <button type="button" onClick={onClose} disabled={busy} aria-label="Cerrar" className="-mr-2 rounded-full p-2 text-ink/50 transition hover:bg-cream hover:text-ink"><CloseIcon className="h-5 w-5" /></button>
         </div>
 
         <div className="grid gap-6 overflow-y-auto p-6 sm:grid-cols-[220px_1fr]">
@@ -121,7 +121,7 @@ export default function ProductForm({ product, onClose, onSaved }) {
               onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
               onDragLeave={() => setDragging(false)}
               onDrop={(e) => { e.preventDefault(); setDragging(false); pickFile(e.dataTransfer.files[0]) }}
-              className={`relative flex aspect-square items-center justify-center overflow-hidden border-2 border-dashed transition select-none ${
+              className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed transition select-none ${
                 preview ? 'cursor-grab touch-none active:cursor-grabbing' : 'cursor-pointer'
               } ${dragging ? 'border-gold bg-gold/5' : 'border-ink/20 hover:border-gold'}`}
             >
@@ -214,8 +214,8 @@ export default function ProductForm({ product, onClose, onSaved }) {
         {error && <p className="px-6 text-sm text-red-700">{error}</p>}
 
         <div className="flex justify-end gap-3 border-t border-ink/10 px-6 py-4">
-          <button type="button" onClick={onClose} disabled={busy} className="btn-outline">Cancelar</button>
-          <button disabled={busy} className="btn-dark">{busy ? 'Guardando…' : 'Guardar'}</button>
+          <button type="button" onClick={onClose} disabled={busy} className="btn-outline rounded-full border-ink/20">Cancelar</button>
+          <button disabled={busy} className="btn-dark rounded-full px-7">{busy ? 'Guardando…' : 'Guardar'}</button>
         </div>
       </form>
     </div>
