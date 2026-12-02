@@ -1,10 +1,17 @@
 import { Link } from 'react-router-dom'
 import { BRAND, CATEGORIES } from '../config'
 import { whatsappLink } from '../lib/whatsapp'
-import { WhatsAppIcon } from './Icons'
+import { WhatsAppIcon, InstagramIcon, TikTokIcon, FacebookIcon } from './Icons'
 import { Logo } from './Header'
 
 const YEAR = new Date().getFullYear()
+
+// Solo se muestran las redes que tengan enlace en src/config.js
+const SOCIALS = [
+  { name: 'Instagram', url: BRAND.instagram, Icon: InstagramIcon },
+  { name: 'TikTok', url: BRAND.tiktok, Icon: TikTokIcon },
+  { name: 'Facebook', url: BRAND.facebook, Icon: FacebookIcon },
+].filter((s) => s.url)
 
 export default function Footer() {
   return (
@@ -34,11 +41,23 @@ export default function Footer() {
           <a href={whatsappLink()} target="_blank" rel="noreferrer" className="btn-pill bg-wsp text-white hover:brightness-110">
             <WhatsAppIcon /> Escríbenos
           </a>
-          <p className="mt-5 text-sm">
-            <a href={BRAND.instagram} target="_blank" rel="noreferrer" className="text-pearl/60 transition hover:text-pearl">
-              Instagram ↗
-            </a>
-          </p>
+          {SOCIALS.length > 0 && (
+            <div className="mt-6 flex gap-3">
+              {SOCIALS.map(({ name, url, Icon }) => (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${BRAND.name} en ${name}`}
+                  title={name}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-pearl/15 text-pearl/70 transition hover:-translate-y-0.5 hover:border-champagne hover:text-champagne"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

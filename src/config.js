@@ -8,7 +8,10 @@ export const BRAND = {
   logo: '/logo-hyh.jpg', // logo circular (reemplaza public/logo-hyh.jpg)
   // Número de WhatsApp con código de país, sin + ni espacios. Ej: 56912345678
   whatsapp: '56957910509',
-  instagram: 'https://instagram.com/perfumeria_hyh',
+  // Redes sociales: pega el enlace de tu perfil. Las que queden vacías ('') no se muestran.
+  instagram: 'https://www.instagram.com/perfumeria_hyh',
+  tiktok: 'https://www.tiktok.com/@perfumeria_hyh',
+  facebook: 'https://www.facebook.com/share/1JgxJZwnRR/',
   announcement: 'Pedidos por WhatsApp · Envíos a todo Chile',
 }
 
